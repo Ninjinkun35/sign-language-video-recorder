@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>手話データ収集</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font: 16px system-ui;
+        background: #eef2f6;
+        color: #172b40;
+        margin: 0;
+      }
+
+      main {
+        max-width: 1200px;
+        margin: auto;
+        padding: 24px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      article {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 20px;
+      }
+
+      section {
+        background: white;
+        padding: 20px;
+        border-radius: 14px;
+      }
+
+      video {
+        width: 100%;
+        background: #17212b;
+        border-radius: 8px;
+        aspect-ratio: 16 / 9;
+      }
+
+      label {
+        display: block;
+        font-size: 13px;
+        margin: 10px 0;
+      }
+
+      input,
+      select,
+      button {
+        font: inherit;
+        padding: 10px;
+        border: 1px solid #bcc8d4;
+        border-radius: 7px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        margin-top: 4px;
+      }
+
+      button {
+        cursor: pointer;
+        background: #1764a0;
+        color: white;
+        border: 0;
+        margin: 4px 0;
+      }
+
+      button:disabled {
+        opacity: .4;
+        cursor: default;
+      }
+
+      #stop {
+        background: #b62938;
+      }
+
+      #status {
+        font-size: 24px;
+        font-weight: bold;
+        text-align: center;
+        padding: 16px;
+      }
+
+      #target {
+        font-size: 28px;
+        text-align: center;
+        font-weight: bold;
+      }
+
+      small {
+        overflow-wrap: anywhere;
+      }
+
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      @media (max-width: 800px) {
+        article {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>手話データ収集ツール</h1>
+
+      <article>
+        <section>
+          <button id="folder">保存先フォルダを選択</button>
+          <button id="camera">カメラを有効化</button>
+
+          <label>
+            カメラ
+            <select id="device"></select>
+          </label>
+
+          <video id="preview" autoplay muted playsinline></video>
+          <p id="target"></p>
+          <div id="status" role="status">準備中</div>
+
+          <button id="start" disabled>録画開始</button>
+          <button id="stop" disabled>録画終了</button>
+
+          <p><small id="path"></small></p>
+          <video id="review" controls hidden playsinline></video>
+        </section>
+
+        <section>
+          <h2>撮影設定</h2>
+          <fieldset id="settings" style="border: 0; padding: 0; margin: 0">
+            <div class="pair">
+              <label>
+                撮影者ID
+                <input id="signer" value="A01">
+              </label>
+              <label>
+                セッションID
+                <input id="session" value="S1">
+              </label>
+            </div>
+
+            <label>
+              手話単語
+              <select id="word"></select>
+            </label>
+
+            <label id="unknownLabel" hidden>
+              その他の動作名（英数字・ハイフン）
+              <input id="unknown" value="glasses">
+            </label>
+
+            <label>
+              動画番号
+              <input id="take" type="number" min="1" max="9999" value="1">
+            </label>
+
+            <label>
+              撮影日
+              <input id="date" type="date">
+            </label>
+
+            <label>
+              撮影場所
+              <input id="place">
+            </label>
+
+            <label>
+              機材ID
+              <input id="equipment">
+            </label>
+
+            <div class="pair">
+              <label>
+                開始待機（秒）
+                <input id="pre" type="number" min="0" max="60" value="1">
+              </label>
+              <label>
+                終了待機（秒）
+                <input id="post" type="number" min="0" max="60" value="4">
+              </label>
+            </div>
+
+            <label>
+              解像度
+              <select id="resolution">
+                <option value="1280">1280 × 720</option>
+                <option value="1920">1920 × 1080</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <button id="meta" disabled>メモファイルを作成</button>
+          <p>
+            <small>
+              MP4対応ブラウザが必要です。メモは保存先で直接編集できます。音声は録音しません。
+            </small>
+          </p>
+        </section>
+      </article>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
